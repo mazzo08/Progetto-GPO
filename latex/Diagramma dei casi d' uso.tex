@@ -1,65 +1,110 @@
 \documentclass[a4paper,addpoints]{article}
-\usepackage{amsfonts,amssymb,amsmath, amsthm}
-\usepackage{xcolor}
-\usepackage{pgf,tikz,pgfplots}
-\pgfplotsset{compat=1.15}
-\usepgfplotslibrary{fillbetween}
-\usepackage{mathrsfs}
-\usetikzlibrary{arrows}
-\usetikzlibrary{calc}
-\usepackage{tabu}
-
+\usepackage[margin=1cm]{geometry}
 \usepackage{tikz}
-\usetikzlibrary {shapes , arrows , fit , calc, positioning}
-\tikzset{box/.style={draw, rectangle, rounded corners, thick, node distance =7 em, text width =6 em, text centered, minimum height =2.5 em}}
-\tikzset{line/.style={draw, thick, -latex'}}
-
+\usetikzlibrary{shapes, arrows, fit, calc, positioning}
+ 
 \usepackage{tikz-uml}
 \tikzumlset{actor below=0.4cm, fill usecase=white, fill class=white, text=black, draw=black}
-
-
+ 
+\pagestyle{empty}
+ 
 \begin{document}
-
-
-
+ 
 \begin{center}
-\begin{tikzpicture}
-    \begin{umlsystem}[x=4] {Sistema}
-        \umlusecase[x=1, width=1.8cm] {Registrazione} %1
-        \umlusecase[x=1, y=-1.80, width=1.8cm] {Ricerca utenti}
-        \umlusecase[x=1, y=-3.5, width=1.8cm] {Lista eventi}  %3      
-        \umlusecase[x=7, y=-4, width=1.8cm] {visualizzare profili} 
-        \umlusecase[x=1, y=-6, width=1.8cm]{Accesso} %5
-        \umlusecase[x=7, y=-8, width=1.8cm]{Agg/Mod/Elim eventi}
-        \umlusecase[x=7, y=-10, width=1.8cm]{Visualizzare dettagli} 
-        \umlusecase[x=7, y=-12, width=1.8cm]{Chat privata} %8
-        \umlusecase[x=7, y=-14, width=1.8cm]{Biglietti}
-        \umlusecase[x=7, y=-16, width=1.8cm]{Notifiche} %10
-
+% y=0.9cm avvicina le righe per far stare il disegno in una pagina A4
+\begin{tikzpicture}[y=0.9cm]
+    % Colonna sinistra (x=1): casi d'uso collegati agli attori
+    % Colonna destra (x=8): casi d'uso di tipo include / extend
+    \begin{umlsystem}[x=4] {App Eventi}
+        \umlusecase[x=1, y=0, width=2.2cm]{Registrazione} %1
+        \umlusecase[x=1, y=-1.8, width=2.2cm]{Accesso} %2
+        \umlusecase[x=1, y=-3.6, width=2.2cm]{Feed nelle vicinanze} %3
+        \umlusecase[x=1, y=-5.6, width=2.2cm]{Mappa interattiva} %4
+        \umlusecase[x=1, y=-7.6, width=2.2cm]{Aprire scheda evento} %5
+        \umlusecase[x=1, y=-9.6, width=2.2cm]{Conferma partecipazione} %6
+        \umlusecase[x=1, y=-11.4, width=2.2cm]{Aggiunta interesse} %7
+        \umlusecase[x=1, y=-13.4, width=2.2cm]{Acquistare biglietto} %8
+        \umlusecase[x=1, y=-15.3, width=2.2cm]{Condividere evento} %9
+        \umlusecase[x=1, y=-17.1, width=2.2cm]{Seguire utenti} %10
+        \umlusecase[x=1, y=-18.9, width=2.2cm]{Profilo personale} %11
+        \umlusecase[x=1, y=-20.8, width=2.2cm]{Pubblicare ricordi} %12
+        \umlusecase[x=1, y=-22.7, width=2.2cm]{Creare evento} %13
+        \umlusecase[x=1, y=-24.7, width=2.2cm]{Gestire pagina ufficiale} %14
+        \umlusecase[x=1, y=-26.6, width=2.2cm]{Approvare richieste} %15
+ 
+        \umlusecase[x=8, y=-4.6, width=2.2cm]{Filtrare eventi} %16
+        \umlusecase[x=8, y=-6.6, width=2.2cm]{Vedere amici che partecipano} %17
+        \umlusecase[x=8, y=-8.5, width=2.2cm]{Scrivere all'organizzatore} %18
+        \umlusecase[x=8, y=-10.3, width=2.2cm]{Chat di gruppo evento} %19
+        \umlusecase[x=8, y=-12.2, width=2.2cm]{Pagare in app} %20
+        \umlusecase[x=8, y=-14, width=2.2cm]{Generare QR code} %21
+        \umlusecase[x=8, y=-16, width=2.2cm]{Aprire biglietteria esterna} %22
+        \umlusecase[x=8, y=-18.6, width=2.2cm]{Mostrare QR code} %23
+        \umlusecase[x=8, y=-20.6, width=2.2cm]{Taggare evento} %24
+        \umlusecase[x=8, y=-22.7, width=2.2cm]{Impostare accesso e biglietti} %25
+        \umlusecase[x=8, y=-24.8, width=2.2cm]{Impostare visibilit\`a} %26
+        \umlusecase[x=1, y=-29, width=3cm]{Cancellare/Modificare evento} %27
+  
+        
     \end{umlsystem}
-        
-    \umlactor{Utente non registrato} 
-    \umlactor[y=-4] {Utente loggato}  
-        
-    \umlassoc{usecase-1}{Utente non registrato}
-    \umlassoc{usecase-2}{Utente loggato}
-    \umlassoc{usecase-2}{Utente non registrato}
-    \umlassoc{usecase-3}{Utente non registrato}
-    \umlassoc{usecase-3}{Utente loggato}
-    \umlassoc{usecase-5}{Utente loggato}
-    \umlassoc{usecase-4}{Utente loggato}
+ 
+    % Attori
     
+    \umlactor[x=-1, y=-5.6]{Utente}
+    \umlactor[x=-1, y=-15]{Utente registrato}
+    \umlactor[x=-1, y=-25.6]{Organizzatore}
+    \umlactor[x=14.8, y=-12.2]{Servizio di pagamento}
+ 
+   
+ 
+    % Utente generico: cose che possono fare tutti
+    \umlassoc{Utente}{usecase-3}
+    \umlassoc{Utente}{usecase-4}
+    \umlassoc{Utente}{usecase-5}
+    \umlassoc{Utente}{usecase-1}
+    \umlassoc{Utente}{usecase-2}
+ 
+    % Utente registrato
+    \umlassoc{Utente registrato}{usecase-6}
+    \umlassoc{Utente registrato}{usecase-7}
+    \umlassoc{Utente registrato}{usecase-8}
+    \umlassoc{Utente registrato}{usecase-9}
+    \umlassoc{Utente registrato}{usecase-10}
+    \umlassoc{Utente registrato}{usecase-11}
+    \umlassoc{Utente registrato}{usecase-12}
+    \umlassoc{Utente registrato}{usecase-13}
+ 
+    % Organizzatore
+    \umlassoc{Organizzatore}{usecase-14}
+    \umlassoc{Organizzatore}{usecase-15}
+    \umlassoc{Organizzatore}{usecase-27}
 
-    \umlextend{usecase-3}{usecase-4}
-    \umlextend{usecase-2}{usecase-4}
-    \umlextend{usecase-5}{usecase-7}
-    \umlextend{usecase-5}{usecase-10}
-    \umlextend{usecase-5}{usecase-9}
-    \umlextend{usecase-5}{usecase-6}
-    \umlextend{usecase-5}{usecase-8}
-    
+ 
+    % Servizio esterno
+    \umlassoc{Servizio di pagamento}{usecase-20}
+ 
+    % Generalizzazione: l'attore "figlio" eredita i casi d'uso del "padre"
+    \umlinherit{Utente registrato}{Utente}
+    \umlinherit{Organizzatore}{Utente registrato}
+ 
+    % Include: azione sempre eseguita (freccia dal caso base a quello incluso)
+    \umlinclude{usecase-7}{usecase-19}   % chi conferma entra nella chat
+    \umlinclude{usecase-20}{usecase-21}  % il QR e' generato in automatico
+    \umlinclude{usecase-12}{usecase-24}  % ogni ricordo e' taggato all'evento
+    \umlinclude{usecase-13}{usecase-25}  % scelta di accesso e biglietti
+    \umlinclude{usecase-13}{usecase-26}  % scelta della visibilita'
+ 
+    % Extend: azione facoltativa (freccia dal caso che estende a quello base)
+    \umlextend{usecase-16}{usecase-3}    % filtri sul feed
+    \umlextend{usecase-16}{usecase-4}    % filtri sulla mappa
+    \umlextend{usecase-17}{usecase-5}    % amici che partecipano
+    \umlextend{usecase-18}{usecase-7}    % contatto con l'organizzatore
+    \umlextend{usecase-20}{usecase-8}    % acquisto dentro l'app
+    \umlextend{usecase-22}{usecase-8}    % acquisto su un sito esterno
+    \umlextend{usecase-23}{usecase-11}   % dal profilo si mostra il QR
     
 \end{tikzpicture}
 \end{center}
-
-\end{document} 
+ 
+\end{document}
+ 
