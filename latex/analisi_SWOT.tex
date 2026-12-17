@@ -1,37 +1,87 @@
 \documentclass[a4paper,11pt]{article}
-\usepackage[margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+
+\pagestyle{empty}
+
+% Centra verticalmente anche le colonne X di tabularx
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\renewcommand{\arraystretch}{1.5}
 
 \begin{document}
 
-\section*{Analisi dell'app in in relazione ai competitor}
+\begin{center}
+    {\Large\textbf{Analisi SWOT -- Nearevent}}\\[4pt]
+    {\small Social network per eventi dal vivo}
+\end{center}
 
-L'app consente di pubblicizzare eventi, acquistare biglietti e contattare
-direttamente l'organizzatore. La tabella confronta la proposta con le
-piattaforme di eventi gi\`a presenti sul mercato.
+\vspace{0.6cm}
 
-\begin{table}[htbp]
-\centering
-\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{|p{6.5cm}|p{6.5cm}|}
-\hline
-\textbf{Punti di forza} & \textbf{Svantaggi} \\
-\hline
-Promozione, acquisto e contatto con l'organizzatore nella stessa app. &
-Minore visibilit\`a iniziale rispetto alle piattaforme affermate. \\
-\hline
-Acquisto dei biglietti senza passare a siti esterni. &
-Costi di gestione dei pagamenti e delle eventuali commissioni. \\
-\hline
-Contatto diretto per ottenere informazioni sull'evento. &
-Tempo necessario agli organizzatori per rispondere ai messaggi. \\
-\hline
-Ricerca mirata degli eventi locali e di interesse. &
-Numero di eventi inizialmente inferiore a quello dei competitor. \\
-\hline
-Strumenti semplici anche per piccoli organizzatori. &
-Necessit\`a di distinguersi da servizi con funzioni simili. \\
-\hline
-\end{tabular}
-\end{table}
+\noindent
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}m{2.2cm}|X|X|}
+    \hline
+    & \centering\textbf{POSITIVO} & \centering\arraybackslash\textbf{NEGATIVO} \\
+    \hline
+    \textbf{INTERNO} &
+    \begin{minipage}{\linewidth}
+        \vspace*{6pt}
+        \textbf{Forze}
+        \begin{itemize}[leftmargin=1.2em, itemsep=3pt, topsep=4pt, parsep=0pt]
+            \item Account unico per partecipare e creare eventi
+            \item Feed visivo, mappa e filtri rapidi
+            \item Biglietteria flessibile con QR code
+            \item Chat di gruppo + privata e controllo editoriale
+        \end{itemize}
+        \vspace{6pt}
+    \end{minipage} &
+    \begin{minipage}{\linewidth}
+        \vspace*{6pt}
+        \textbf{Debolezze}
+        \begin{itemize}[leftmargin=1.2em, itemsep=3pt, topsep=4pt, parsep=0pt]
+            \item Pochi utenti ed eventi al lancio
+            \item Brand sconosciuto e risorse limitate
+            \item Dipendenza da servizi esterni (mappe, pagamenti)
+            \item Niente storie collaborative sull'evento
+        \end{itemize}
+        \vspace{6pt}
+    \end{minipage} \\
+    \hline
+    \textbf{ESTERNO} &
+    \begin{minipage}{\linewidth}
+        \vspace*{6pt}
+        \textbf{Opportunit\`a}
+        \begin{itemize}[leftmargin=1.2em, itemsep=3pt, topsep=4pt, parsep=0pt]
+            \item Interesse per esperienze locali dal vivo
+            \item Collaborazioni con locali, associazioni e universit\`a
+            \item Abitudine a pagamenti digitali e QR code
+            \item Crescita di micro-eventi e nicchie
+        \end{itemize}
+        \vspace{6pt}
+    \end{minipage} &
+    \begin{minipage}{\linewidth}
+        \vspace*{6pt}
+        \textbf{Minacce}
+        \begin{itemize}[leftmargin=1.2em, itemsep=3pt, topsep=4pt, parsep=0pt]
+            \item Concorrenza di piattaforme note e social generalisti
+            \item Vincoli legali e fiscali su privacy e biglietti
+            \item Commissioni di app store e servizi di pagamento
+            \item Cambio rapido dei gusti o calo di spesa
+        \end{itemize}
+        \vspace{6pt}
+    \end{minipage} \\
+    \hline
+\end{tabularx}
+
+\vspace{0.8cm}
+
+\noindent\textbf{Strategia in breve}
+
+\vspace{0.2cm}
+\noindent Nella fase iniziale di \textbf{Introduzione} (ciclo di vita del prodotto), conviene adottare una \textbf{strategia reattiva}: partire da una singola citt\`a o da poche categorie mirate insieme a partner locali, invece di provare a coprire subito tutto il mercato.
 
 \end{document}

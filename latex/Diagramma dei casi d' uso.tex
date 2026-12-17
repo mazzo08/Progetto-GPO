@@ -28,34 +28,30 @@
         \umlusecase[x=1, y=-17.1, width=2.2cm]{Seguire utenti} %10
         \umlusecase[x=1, y=-18.9, width=2.2cm]{Profilo personale} %11
         \umlusecase[x=1, y=-20.8, width=2.2cm]{Pubblicare ricordi} %12
-        \umlusecase[x=1, y=-22.7, width=2.2cm]{Creare evento} %13
+        \umlusecase[x=1, y=-23, width=2.2cm]{Creare evento} %13
         \umlusecase[x=1, y=-24.7, width=2.2cm]{Gestire pagina ufficiale} %14
         \umlusecase[x=1, y=-26.6, width=2.2cm]{Approvare richieste} %15
  
         \umlusecase[x=8, y=-4.6, width=2.2cm]{Filtrare eventi} %16
-        \umlusecase[x=8, y=-6.6, width=2.2cm]{Vedere amici che partecipano} %17
-        \umlusecase[x=8, y=-8.5, width=2.2cm]{Scrivere all'organizzatore} %18
-        \umlusecase[x=8, y=-10.3, width=2.2cm]{Chat di gruppo evento} %19
-        \umlusecase[x=8, y=-12.2, width=2.2cm]{Pagare in app} %20
-        \umlusecase[x=8, y=-14, width=2.2cm]{Generare QR code} %21
-        \umlusecase[x=8, y=-16, width=2.2cm]{Aprire biglietteria esterna} %22
-        \umlusecase[x=8, y=-18.6, width=2.2cm]{Mostrare QR code} %23
-        \umlusecase[x=8, y=-20.6, width=2.2cm]{Taggare evento} %24
-        \umlusecase[x=8, y=-22.7, width=2.2cm]{Impostare accesso e biglietti} %25
-        \umlusecase[x=8, y=-24.8, width=2.2cm]{Impostare visibilit\`a} %26
+        \umlusecase[x=8, y=-6.4, width=2.2cm]{Vedere amici che partecipano} %17
+        \umlusecase[x=8, y=-8.2, width=2.2cm]{Scrivere all'organizzatore} %18
+        \umlusecase[x=8, y=-11.8, width=2.2cm]{Chat di gruppo evento} %19
+        \umlusecase[x=8, y=-13.7, width=2.2cm]{Pagare in app} %20
+        \umlusecase[x=8, y=-15.6, width=2.2cm]{Generare QR code} %21
+        \umlusecase[x=8, y=-17.5, width=2.2cm]{Aprire biglietteria esterna} %22
+        \umlusecase[x=8, y=-19.4, width=2.2cm]{Mostrare QR code} %23
+        \umlusecase[x=8, y=-21.3, width=2.2cm]{Taggare evento} %24
+        \umlusecase[x=8, y=-23.3, width=2.2cm]{Impostare accesso e biglietti} %25
+        \umlusecase[x=8, y=-25.3, width=2.2cm]{Impostare visibilit\`a} %26
         \umlusecase[x=1, y=-29, width=3cm]{Cancellare/Modificare evento} %27
-  
-        
+        \umlusecase[x=8, y=-10.0, width=2.2cm]{Ricezione notifiche} %28
     \end{umlsystem}
  
     % Attori
-    
     \umlactor[x=-1, y=-5.6]{Utente}
     \umlactor[x=-1, y=-15]{Utente registrato}
     \umlactor[x=-1, y=-25.6]{Organizzatore}
-    \umlactor[x=14.8, y=-12.2]{Servizio di pagamento}
- 
-   
+    \umlactor[x=14.8, y=-13.7]{Servizio di pagamento}
  
     % Utente generico: cose che possono fare tutti
     \umlassoc{Utente}{usecase-3}
@@ -78,7 +74,6 @@
     \umlassoc{Organizzatore}{usecase-14}
     \umlassoc{Organizzatore}{usecase-15}
     \umlassoc{Organizzatore}{usecase-27}
-
  
     % Servizio esterno
     \umlassoc{Servizio di pagamento}{usecase-20}
@@ -88,7 +83,8 @@
     \umlinherit{Organizzatore}{Utente registrato}
  
     % Include: azione sempre eseguita (freccia dal caso base a quello incluso)
-    \umlinclude{usecase-7}{usecase-19}   % chi conferma entra nella chat
+    \umlinclude{usecase-6}{usecase-19}   % chi conferma entra nella chat
+    \umlinclude{usecase-6}{usecase-28}   % chi conferma riceve notifiche
     \umlinclude{usecase-20}{usecase-21}  % il QR e' generato in automatico
     \umlinclude{usecase-12}{usecase-24}  % ogni ricordo e' taggato all'evento
     \umlinclude{usecase-13}{usecase-25}  % scelta di accesso e biglietti
@@ -98,7 +94,7 @@
     \umlextend{usecase-16}{usecase-3}    % filtri sul feed
     \umlextend{usecase-16}{usecase-4}    % filtri sulla mappa
     \umlextend{usecase-17}{usecase-5}    % amici che partecipano
-    \umlextend{usecase-18}{usecase-7}    % contatto con l'organizzatore
+    \umlextend{usecase-18}{usecase-6}    % contatto con l'organizzatore
     \umlextend{usecase-20}{usecase-8}    % acquisto dentro l'app
     \umlextend{usecase-22}{usecase-8}    % acquisto su un sito esterno
     \umlextend{usecase-23}{usecase-11}   % dal profilo si mostra il QR
@@ -107,4 +103,3 @@
 \end{center}
  
 \end{document}
- 

@@ -2,14 +2,13 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[italian]{babel}
-\usepackage[a4paper,landscape,margin=1.5cm]{geometry}
+\usepackage[a4paper,landscape,margin=1cm]{geometry}
 \usepackage{adjustbox}
 \usepackage{tikz}
 \usepackage{tikz-uml}
-\usetikzlibrary{positioning, arrows.meta, shapes}
+\usetikzlibrary{positioning, arrows.meta, shapes, calc}
 
-% Rimuove il colore giallo predefinito di tikz-uml: classi con sfondo bianco
-\tikzumlset{fill class=white}
+\tikzumlset{fill class=white, text=black, draw=black}
 
 \pagestyle{empty}
 
@@ -19,89 +18,145 @@
 \begin{adjustbox}{max width=\textwidth, max totalheight=\textheight}
 \begin{tikzpicture}
 
+    % ---------------- RIGA SUPERIORE ----------------
+    \umlclass[x=0, y=0]{Utente}{
+- id : int \\
+- nome : String
+    }{
+        + registrati() : boolean \\
+        + visualizzaFeed() : List<Evento> \\
+        + visualizzaMappa() : List<Evento> \\
+        + filtraEventi() : List<Evento>
+    }
 
-    % Riga 1
-    \umlclass[x=-9, y=0]{Profilo}{
-        - biografia : String \\
-        - fotoUrl : String
+    \umlclass[x=15, y=1]{Biglietto}{
+- idBiglietto : int \\
+- prezzo : float \\
+- codiceQR : String
+    }{
+        + acquista() : boolean \\
+        + generaQR() : String \\
+        + mostraQR() : String \\
+        + annulla() : boolean
+    }
+
+    % ---------------- RIGA CENTRALE ----------------
+    \umlclass[x=-10.5, y=-8]{Profilo}{
+- biografia : String \\
+- fotoUrl : String \\
+- ricordi : List<String>
     }{
         + visualizzaProfilo() : void
     }
 
-    \umlclass[x=0, y=0, type=abstract]{Utente}{
-        - id : int \\
-        - nome : String
-    }{
-        + cercaUtenti() : List<Utente> \\
-        + visualizzaListaEventi() : List<Evento>
-    }
-
-    \umlclass[x=9, y=0]{Evento}{
-        - idEvento : int \\
-        - titolo : String \\
-        - data : Date \\
-        - descrizione : String
-    }{
-        + aggiungiEvento() : boolean \\
-        + modificaEvento() : boolean \\
-        + eliminaEvento() : boolean \\
-        + visualizzaDettagli() : Evento
-    }
-
-
-    \umlclass[x=-9, y=-6]{Ospite}{}{
-        + registra() : UtenteRegistrato
-    }
-
-    \umlclass[x=0, y=-6]{UtenteRegistrato}{
-        - email : String \\
-        - password : String \\
-        - tokenSessione : String
+    \umlclass[x=0, y=-8]{UtenteRegistrato}{
+- email : String \\
+- password : String \\
+- tokenSessione : String
     }{
         + login() : boolean \\
-        + logout() : void
+        + logout() : void \\
+        + seguiUtente() : void \\
+        + pubblicaRicordo() : void \\
+        + condividiEvento() : void
     }
 
-    \umlclass[x=9, y=-9]{Notifica}{
-        - idNotifica : int \\
-        - testo : String \\
-        - letta : boolean
+    \umlclass[x=15, y=-8]{Evento}{
+- idEvento : int \\
+- titolo : String \\
+- categoria : String \\
+- data : Date \\
+- luogo : String \\
+- visibilita : String \\
+- tipoAccesso : String \\
+- linkEsterno : String
+    }{
+        + creaEvento() : boolean \\
+        + modificaEvento() : boolean \\
+        + eliminaEvento() : boolean \\
+        + visualizzaDettagli() : Evento \\
+        + approvaRichiesta() : boolean
+    }
+
+    % ---------------- RIGA INFERIORE ----------------
+    \umlclass[x=7.5, y=-15]{Notifica}{
+- idNotifica : int \\
+- testo : String \\
+- letta : boolean
     }{
         + invia() : void \\
         + segnaComeLetta() : void
     }
 
-    \umlclass[x=-9, y=-12]{Chat}{
-        - idChat : int \\
-        - messaggi : List<String>
+    \umlclass[x=7.5, y=-21]{Chat}{
+- idChat : int \\
+- tipo : String \\
+- messaggi : List<String>
     }{
         + inviaMessaggio() : void \\
         + leggiChat() : void
     }
 
-    \umlclass[x=18, y=-13]{Biglietto}{
-        - idBiglietto : int \\
-        - prezzo : float \\
-        - codiceQR : String
-    }{
-        + acquista() : boolean \\
-        + annulla() : boolean
-    }
+    % ---------------- RELAZIONI ----------------
 
-
-    \umlinherit{Ospite}{Utente}
+    % 1. Ereditarieta' semplice (UtenteRegistrato -> Utente)
     \umlinherit{UtenteRegistrato}{Utente}
 
-    \umlcompo[mult1=1, mult2=1, assoc=possiede]{Utente}{Profilo}
+    % 2. Composizione (solo chi e' registrato possiede un profilo)
+    \umlcompo[mult1=1, mult2=1, pos1=0.22, pos2=0.85]{UtenteRegistrato}{Profilo}
+    \node[above, font=\footnotesize] at ($ (UtenteRegistrato.west)!0.5!(Profilo.east) $) {possiede};
 
-    \umlassoc[mult1=1, mult2=*, assoc=gestisce]{UtenteRegistrato}{Evento}
-    \umlassoc[mult1=*, mult2=*, assoc=partecipa a]{UtenteRegistrato}{Chat}
-    \umlassoc[mult1=1, mult2=*, assoc=riceve]{UtenteRegistrato}{Notifica}
-    \umlassoc[geometry=|-, mult1=1, mult2=*, assoc=acquista]{UtenteRegistrato}{Biglietto}
+    % 3. Auto-associazione segue (anello nell'angolo in alto a sinistra, area libera)
+    \draw ([yshift=1.0cm]UtenteRegistrato.west) -- ++(-1.7, 0)
+          node[pos=0.35, below, font=\footnotesize] {*}
+          -- ++(0, 2.5)
+          node[midway, left, font=\footnotesize] {segue}
+          -| ([xshift=-1.5cm]UtenteRegistrato.north)
+          node[pos=0.86, left, font=\footnotesize] {*};
 
-    \umlassoc[mult1=*, mult2=1, assoc=riferito a]{Biglietto}{Evento}
+    % 4. Due associazioni parallele ben distanziate tra UtenteRegistrato ed Evento
+    \draw ([yshift=0.9cm]UtenteRegistrato.east) -- ([yshift=0.9cm]Evento.west)
+          node[pos=0.06, above, font=\footnotesize] {1}
+          node[pos=0.50, above, font=\footnotesize] {gestisce}
+          node[pos=0.94, above, font=\footnotesize] {*};
 
-    \umlassoc[mult1=*, mult2=0..1, assoc=riguarda]{Notifica}{Evento}
+    \draw ([yshift=-0.9cm]UtenteRegistrato.east) -- ([yshift=-0.9cm]Evento.west)
+          node[pos=0.06, below, font=\footnotesize] {*}
+          node[pos=0.50, below, font=\footnotesize] {partecipa / interessato}
+          node[pos=0.94, below, font=\footnotesize] {*};
+
+    % 5. Biglietto (sopra Evento, collegato sia a UtenteRegistrato che a Evento)
+    \draw ([xshift=1.4cm]UtenteRegistrato.north) -- (Biglietto.west)
+          node[pos=0.08, above left, font=\footnotesize] {1}
+          node[pos=0.50, above, sloped, font=\footnotesize] {acquista}
+          node[pos=0.91, above left, font=\footnotesize] {*};
+
+    \draw (Biglietto.south) -- (Evento.north)
+          node[pos=0.14, right, font=\footnotesize] {*}
+          node[pos=0.50, right, font=\footnotesize] {riferito a}
+          node[pos=0.86, right, font=\footnotesize] {1};
+
+    % 6. Notifica (corsia centrale interna)
+    \draw ([xshift=1.0cm]UtenteRegistrato.south) |- (Notifica.west)
+          node[pos=0.08, right, font=\footnotesize] {1}
+          node[pos=0.75, above, font=\footnotesize] {riceve}
+          node[pos=0.93, above, font=\footnotesize] {*};
+
+    \draw (Notifica.east) -| ([xshift=-1.2cm]Evento.south)
+          node[pos=0.08, above, font=\footnotesize] {*}
+          node[pos=0.28, above, font=\footnotesize] {riguarda}
+          node[pos=0.91, left, font=\footnotesize] {0..1};
+
+    % 7. Chat (corsia esterna in basso: tipo = gruppo o privata con l'organizzatore)
+    \draw ([xshift=-1.0cm]UtenteRegistrato.south) |- (Chat.west)
+          node[pos=0.04, left, font=\footnotesize] {*}
+          node[pos=0.75, below, font=\footnotesize] {partecipa a}
+          node[pos=0.95, below, font=\footnotesize] {*};
+
+    \draw (Chat.east) -| ([xshift=1.2cm]Evento.south)
+          node[pos=0.06, below, font=\footnotesize] {*}
+          node[pos=0.27, below, font=\footnotesize] {riferita a}
+          node[pos=0.96, right, font=\footnotesize] {1};
 
 \end{tikzpicture}
 \end{adjustbox}

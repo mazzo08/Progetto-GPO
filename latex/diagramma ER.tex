@@ -2,10 +2,10 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[italian]{babel}
-\usepackage[a4paper,landscape,margin=1.5cm]{geometry}
+\usepackage[a4paper,landscape,margin=0.8cm]{geometry}
 \usepackage{adjustbox}
 \usepackage{tikz}
-\usetikzlibrary{positioning, arrows.meta, shapes.geometric, shapes.multipart}
+\usetikzlibrary{shapes.geometric, positioning, calc}
 
 \pagestyle{empty}
 
@@ -14,93 +14,194 @@
 \begin{center}
 \begin{adjustbox}{max width=\textwidth, max totalheight=\textheight}
 \begin{tikzpicture}[
-    entita/.style={rectangle split, rectangle split parts=2, draw, thick,
-                   text width=3.6cm, align=left, font=\small, inner sep=4pt},
-    relaz/.style={diamond, draw, thick, aspect=2, align=center,
-                  font=\small, inner sep=2pt},
-    card/.style={fill=white, inner sep=1.5pt, font=\scriptsize}
+    ent/.style={rectangle, draw, fill=white, minimum width=2.4cm, minimum height=1.1cm, font=\small\bfseries, align=center},
+    rel/.style={diamond, aspect=2.0, draw, fill=white, inner sep=2pt, minimum width=2.1cm, font=\scriptsize\bfseries, align=center},
+    attr/.style={ellipse, draw, fill=white, inner sep=2pt, font=\footnotesize},
+    attrm/.style={ellipse, draw, fill=white, double, double distance=1.6pt, inner sep=2pt, font=\footnotesize},
+    card/.style={font=\scriptsize\bfseries},
+    role/.style={font=\scriptsize\itshape}
 ]
 
-% ---------- ENTITA' (sottolineato = chiave primaria artificiale) ----------
-\node[entita] (reg) at (-10,0)
-    {\textbf{UTENTE\_REGISTRATO} \nodepart{second}
-     email \\ password \\ tokenSessione};
+    % ---------------- ENTITA' ----------------
+    % Colonna sinistra (Utente e Profilo)
+    \node[ent, minimum width=2.4cm] (utente) at (-20.2, 0) {UTENTE};
+    \node[isosceles triangle, isosceles triangle apex angle=60, shape border rotate=180, draw, fill=white, inner sep=1.5pt, font=\scriptsize\bfseries] (isa) at (-15.7, 0) {ISA};
+    \node[ent, minimum width=4.0cm] (utente_reg) at (-10.5, 0) {UTENTE REGISTRATO};
+    \node[ent, minimum width=2.6cm] (profilo) at (-11.2, -12.6) {PROFILO};
 
-\node[entita] (gestore) at (14,0)
-    {\textbf{GESTORE\_EVENTO} \nodepart{second}
-     \underline{idGestore} \\ password};
+    % Colonna centrale (entita' ponte su corsie separate)
+    \node[ent, minimum width=2.6cm] (biglietto) at (1.0, 7.5) {BIGLIETTO};
+    \node[ent, minimum width=2.5cm] (notifica) at (1.0, -4.2) {NOTIFICA};
+    \node[ent, minimum width=2.4cm] (chat) at (1.0, -8.4) {CHAT};
+    \node[ent, minimum width=2.5cm] (ricordo) at (1.0, -12.6) {RICORDO};
 
-\node[entita] (utente) at (0,-3.5)
-    {\textbf{UTENTE} \nodepart{second}
-     \underline{idUtente} \\ nome};
+    % Colonna destra (Evento)
+    \node[ent, minimum width=3.4cm] (evento) at (12.5, 0) {EVENTO};
 
-\node[entita] (profilo) at (9,-3.5)
-    {\textbf{PROFILO} \nodepart{second}
-     \underline{idProfilo} \\ biografia \\ fotoUrl};
+    % ---------------- RELAZIONI (ROMBI) ----------------
+    \node[rel, aspect=1.6, minimum width=1.6cm] (segue) at (-11.3, 4.0) {SEGUE};
+    \node[rel] (possiede) at (-11.2, -6.5) {POSSIEDE};
 
-\node[entita] (evento) at (0,-10)
-    {\textbf{EVENTO} \nodepart{second}
-     \underline{idEvento} \\ titolo \\ data \\ descrizione};
+    \node[rel] (acquista) at (-4.0, 7.5) {ACQUISTA};
+    \node[rel] (riferito_a) at (6.3, 7.5) {RIFERITO A};
 
-\node[entita] (notifica) at (-10,-10)
-    {\textbf{NOTIFICA} \nodepart{second}
-     \underline{idNotifica} \\ testo \\ letta};
+    \node[rel] (gestisce) at (1.0, 2.8) {GESTISCE};
+    \node[rel] (partecipa) at (1.0, 0.0) {PARTECIPA};
 
-\node[entita] (biglietto) at (-6,-5)
-    {\textbf{BIGLIETTO} \nodepart{second}
-     \underline{idBiglietto} \\ prezzo \\ codiceQR};
+    \node[rel] (riceve) at (-4.0, -4.2) {RICEVE};
+    \node[rel] (riguarda) at (6.3, -4.2) {RIGUARDA};
 
-\node[entita] (chat) at (2,4)
-    {\textbf{CHAT} \nodepart{second}
-     \underline{idChat} \\ messaggi};
+    \node[rel] (partecipa_a) at (-4.0, -8.4) {PARTECIPA A};
+    \node[rel] (riferita_a) at (6.3, -8.4) {RIFERITA A};
 
-% ---------- RELAZIONI ----------
-\node[regular polygon, regular polygon sides=3, shape border rotate=180, draw, thick, minimum size=1.3cm, inner sep=0pt, font=\scriptsize] (r-isa) at (0,-0.325) {ISA};
-\node[relaz] (r-possiede)   at (4.8,-3.5)   {possiede};
-\node[relaz] (r-visualizza) at (0,-6.5)     {visualizza};
-\node[relaz] (r-gestisce)   at (13,-9)      {gestisce};
-\node[relaz] (r-riceve)     at (-10,-5)     {riceve};
-\node[relaz] (r-riguarda)   at (-5,-10)     {riguarda};
-\node[relaz] (r-acquista)   at (-7.5,-2.3)  {acquista};
-\node[relaz] (r-riferito)   at (-3.5,-8)    {riferito\\a};
-\node[relaz] (r-partecipa1) at (-10,4)    {partecipa\\a};
-\node[relaz] (r-partecipa2) at (14,4)    {partecipa\\a};
+    \node[rel] (pubblica) at (-4.0, -12.6) {PUBBLICA};
+    \node[rel] (tagga) at (6.3, -12.6) {TAGGA};
 
-% ---------- COLLEGAMENTI CON CARDINALITA' ----------
-% Ogni etichetta (min,max) e' vicina all'entita' a cui si riferisce
+    % ---------------- COLLEGAMENTI E CARDINALITA' (min, max) ----------------
+    % Generalizzazione ISA
+    \draw (utente_reg.west) -- (isa.east);
+    \draw (isa.west) -- (utente.east);
 
-% Generalizzazione: UTENTE si specializza in UTENTE_REGISTRATO e GESTORE_EVENTO
-% il lato superiore del triangolo e' allineato alle linee verso i figli, l'apice punta al padre
-\draw[thick] (utente.north) -- (r-isa.corner 1);
-\draw[thick] (reg.east) -- (r-isa.corner 3);
-\draw[thick] (r-isa.corner 2) -- (gestore.west);
+    % SEGUE (ricorsiva: (0,N) su entrambi i ruoli)
+    \draw (-12.2, 0.55) |- (segue.west);
+    \node[card, left] at (-12.2, 1.5) {(0, N)};
+    \node[role, left] at (-12.2, 2.75) {follower};
 
-\draw[thick] (utente) -- node[card,pos=.3]{(1,1)} (r-possiede)
-                      -- node[card,pos=.7]{(1,1)} (profilo);
+    \draw (-10.4, 0.55) |- (segue.east);
+    \node[card, right] at (-10.4, 1.5) {(0, N)};
+    \node[role, right] at (-10.4, 2.75) {seguito};
 
-\draw[thick] (utente) -- node[card,pos=.3]{(0,N)} (r-visualizza)
-                      -- node[card,pos=.7]{(0,N)} (evento);
+    % POSSIEDE: (1,1) -- (1,1)
+    \draw (-11.2, -0.55) -- (possiede.north) node[card, midway, right] {(1, 1)};
+    \draw (possiede.south) -- (profilo.north) node[card, midway, right] {(1, 1)};
 
-\draw[thick] (gestore) -- node[card,pos=.3]{(0,N)} (r-gestisce)
-                       -- node[card,pos=.7]{(1,1)} (evento);
+    % Corsia 1: ACQUISTA (0,N)--(1,1) e RIFERITO A (1,1)--(0,N)
+    \draw (-8.8, 0.55) -- (-8.8, 7.5) -- (acquista.west);
+    \node[card, above] at (-6.9, 7.5) {(0, N)};
+    \draw (acquista.east) -- (biglietto.west) node[card, midway, above] {(1, 1)};
+    \draw (biglietto.east) -- (riferito_a.west) node[card, midway, above] {(1, 1)};
+    \draw (riferito_a.east) -- (12.5, 7.5) -- (evento.north);
+    \node[card, above] at (10.0, 7.5) {(0, N)};
 
-\draw[thick] (reg) -- node[card,pos=.3]{(0,N)} (r-riceve)
-                   -- node[card,pos=.7]{(1,1)} (notifica);
+    % Corsia 2: GESTISCE (0,N)--(1,1)
+    \draw ([yshift=0.35cm]utente_reg.east) -- (-7.2, 0.35) -- (-7.2, 2.8) -- (gestisce.west);
+    \node[card, above] at (-4.0, 2.8) {(0, N)};
+    \draw (gestisce.east) -- (9.4, 2.8) -- (9.4, 0.35) -- ([yshift=0.35cm]evento.west);
+    \node[card, above] at (6.3, 2.8) {(1, 1)};
 
-\draw[thick] (notifica) -- node[card,pos=.3]{(0,1)} (r-riguarda)
-                        -- node[card,pos=.7]{(0,N)} (evento);
+    % Corsia 3: PARTECIPA (0,N)--(0,N)
+    \draw (utente_reg.east) -- (partecipa.west) node[card, midway, above] {(0, N)};
+    \draw (partecipa.east) -- (evento.west) node[card, midway, above] {(0, N)};
 
-\draw[thick] (reg) -- node[card,pos=.3]{(0,N)} (r-acquista)
-                   -- node[card,pos=.7]{(1,1)} (biglietto);
+    % Corsia 4: RICEVE (0,N)--(1,1) e RIGUARDA (0,1)--(0,N)
+    \draw ([yshift=-0.35cm]utente_reg.east) -- (-7.2, -0.35) -- (-7.2, -4.2) -- (riceve.west);
+    \node[card, above] at (-6.15, -4.2) {(0, N)};
+    \draw (riceve.east) -- (notifica.west) node[card, midway, above] {(1, 1)};
+    \draw (notifica.east) -- (riguarda.west) node[card, midway, above] {(0, 1)};
+    \draw (riguarda.east) -- (9.4, -4.2) -- (9.4, -0.35) -- ([yshift=-0.35cm]evento.west);
+    \node[card, above] at (8.5, -4.2) {(0, N)};
 
-\draw[thick] (biglietto) -- node[card,pos=.3]{(1,1)} (r-riferito)
-                         -- node[card,pos=.7]{(0,N)} (evento);
+    % Corsia 5: PARTECIPA A (0,N)--(1,N) e RIFERITA A (1,1)--(0,N)
+    \draw (-8.6, -0.55) -- (-8.6, -8.4) -- (partecipa_a.west);
+    \node[card, above] at (-6.95, -8.4) {(0, N)};
+    \draw (partecipa_a.east) -- (chat.west) node[card, midway, above] {(1, N)};
+    \draw (chat.east) -- (riferita_a.west) node[card, midway, above] {(1, 1)};
+    \draw (riferita_a.east) -- (11.7, -8.4) -- ([xshift=-0.8cm]evento.south);
+    \node[card, above] at (9.65, -8.4) {(0, N)};
 
-\draw[thick] (reg) -- node[card,pos=.3]{(0,N)} (r-partecipa1)
-                   -- node[card,pos=.7]{(1,N)} (chat);
+    % Corsia 6: PUBBLICA (0,N)--(1,1) e TAGGA (1,1)--(0,N)
+    \draw (profilo.east) -- (pubblica.west) node[card, midway, above] {(0, N)};
+    \draw (pubblica.east) -- (ricordo.west) node[card, midway, above] {(1, 1)};
+    \draw (ricordo.east) -- (tagga.west) node[card, midway, above] {(1, 1)};
+    \draw (tagga.east) -- (13.3, -12.6) -- ([xshift=0.8cm]evento.south);
+    \node[card, above] at (10.35, -12.6) {(0, N)};
 
-\draw[thick] (gestore) -- node[card,pos=.3]{(0,N)} (r-partecipa2)
-                       -- node[card,pos=.7]{(1,N)} (chat);
+    % ---------------- ATTRIBUTI ----------------
+    % UTENTE
+    \node[attr] (u_id) at (-20.2, 2.0) {\underline{id}};
+    \node[attr] (u_nome) at (-20.2, -2.0) {nome};
+    \draw (utente.north) -- (u_id);
+    \draw (utente.south) -- (u_nome);
+
+    % UTENTE REGISTRATO
+    \node[attr] (ur_tok) at (-16.4, -2.0) {tokenSessione};
+    \node[attr] (ur_pwd) at (-15.8, -3.9) {password};
+    \node[attr] (ur_mail) at (-12.8, -2.7) {email};
+    \draw ([yshift=-0.4cm]utente_reg.west) -- (ur_tok);
+    \draw ([xshift=-1.6cm]utente_reg.south) -- (ur_pwd);
+    \draw ([xshift=-1.1cm]utente_reg.south) -- (ur_mail);
+
+    % Attributi della relazione ACQUISTA (pagamento in app)
+    \node[attr] (ac_data) at (-4.4, 9.5) {dataAcquisto};
+    \node[attr] (ac_met) at (-4.0, 5.5) {metodoPagamento};
+    \draw (acquista.north) -- (ac_data);
+    \draw (acquista.south) -- (ac_met);
+
+    % Attributi della relazione PARTECIPA
+    \node[attr] (pa_stato) at (1.0, -1.7) {stato};
+    \draw (partecipa.south) -- (pa_stato);
+
+    % BIGLIETTO
+    \node[attr] (b_id) at (-1.2, 9.7) {\underline{idBiglietto}};
+    \node[attr] (b_prz) at (0.6, 10.2) {prezzo};
+    \node[attr] (b_qr) at (2.6, 10.0) {codiceQR};
+    \node[attr] (b_st) at (4.0, 9.0) {stato};
+    \draw ([xshift=-0.8cm]biglietto.north) -- (b_id);
+    \draw ([xshift=-0.2cm]biglietto.north) -- (b_prz);
+    \draw ([xshift=0.4cm]biglietto.north) -- (b_qr);
+    \draw ([xshift=0.9cm]biglietto.north) -- (b_st);
+
+    % NOTIFICA
+    \node[attr] (n_id) at (-1.0, -5.9) {\underline{idNotifica}};
+    \node[attr] (n_txt) at (1.0, -6.2) {testo};
+    \node[attr] (n_let) at (2.9, -5.9) {letta};
+    \draw ([xshift=-0.7cm]notifica.south) -- (n_id);
+    \draw (notifica.south) -- (n_txt);
+    \draw ([xshift=0.7cm]notifica.south) -- (n_let);
+
+    % CHAT (messaggi multivalore = doppio ovale)
+    \node[attr] (c_id) at (-1.0, -10.1) {\underline{idChat}};
+    \node[attr] (c_tipo) at (1.0, -10.4) {tipo};
+    \node[attr] (c_msg) at (3.2, -10.1) {messaggi};
+    \draw ([xshift=-0.7cm]chat.south) -- (c_id);
+    \draw (chat.south) -- (c_tipo);
+    \draw ([xshift=0.7cm]chat.south) -- (c_msg);
+
+    % PROFILO
+    \node[attr] (p_id) at (-14.7, -11.9) {\underline{idProfilo}};
+    \node[attr] (p_bio) at (-14.6, -13.5) {biografia};
+    \node[attr] (p_foto) at (-11.2, -14.5) {fotoUrl};
+    \draw ([yshift=0.25cm]profilo.west) -- (p_id);
+    \draw ([yshift=-0.25cm]profilo.west) -- (p_bio);
+    \draw (profilo.south) -- (p_foto);
+
+    % RICORDO
+    \node[attr] (r_id) at (-1.0, -14.5) {\underline{idRicordo}};
+    \node[attr] (r_med) at (1.0, -14.9) {mediaUrl};
+    \node[attr] (r_desc) at (3.1, -14.5) {descrizione};
+    \draw ([xshift=-0.7cm]ricordo.south) -- (r_id);
+    \draw (ricordo.south) -- (r_med);
+    \draw ([xshift=0.7cm]ricordo.south) -- (r_desc);
+
+    % EVENTO
+    \node[attr] (e_id) at (16.5, 5.2) {\underline{idEvento}};
+    \node[attr] (e_tit) at (17.3, 3.9) {titolo};
+    \node[attr] (e_desc) at (17.9, 2.6) {descrizione};
+    \node[attr] (e_cat) at (18.1, 1.3) {categoria};
+    \node[attr] (e_data) at (18.0, 0.0) {data};
+    \node[attr] (e_luo) at (18.1, -1.3) {luogo};
+    \node[attr] (e_vis) at (17.9, -2.6) {visibilit\`a};
+    \node[attr] (e_acc) at (17.3, -3.9) {tipoAccesso};
+    \node[attr] (e_lnk) at (16.5, -5.2) {linkEsterno};
+    \draw ([yshift=0.45cm]evento.east) -- (e_id);
+    \draw ([yshift=0.34cm]evento.east) -- (e_tit);
+    \draw ([yshift=0.23cm]evento.east) -- (e_desc);
+    \draw ([yshift=0.11cm]evento.east) -- (e_cat);
+    \draw (evento.east) -- (e_data);
+    \draw ([yshift=-0.11cm]evento.east) -- (e_luo);
+    \draw ([yshift=-0.23cm]evento.east) -- (e_vis);
+    \draw ([yshift=-0.34cm]evento.east) -- (e_acc);
+    \draw ([yshift=-0.45cm]evento.east) -- (e_lnk);
 
 \end{tikzpicture}
 \end{adjustbox}
