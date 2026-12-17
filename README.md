@@ -1,20 +1,33 @@
-# Progetto-GPO
+# NearEvent
 
-Social che permette agli utenti di vedere i volantini e gli annunci relativi ad eventi, con la possibilità di filtrarli in base a categoria e a luogo	Le informazioni sugli eventi sono spesso sparse e difficili da trovare.
-L’app vuole raccoglierle in un unico spazio, permettendo agli utenti di cercarle facilmente per categoria e luogo	Chiunque abbia voglia di scoprire eventi che incontrino i suoi gusti	eventbrite,
+**NearEvent** è un social network per la scoperta, la creazione e la gestione di eventi locali dal vivo, pensato per unire in un'unica app l'esperienza dei partecipanti e gli strumenti degli organizzatori.
 
--concorrenti:meetup, facebook events
+## L'idea
 
--tecnologie utilizzate:c#
+Con un **account unico**, ogni utente può passare liberamente dal ruolo di *partecipante* a quello di *organizzatore* senza creare profili separati. L'interfaccia è visiva e geolocalizzata per rendere immediato trovare cosa succede nei dintorni.
 
- Funzionalità Principali
+## Funzionalità principali
 
-• Catalogo Eventi: Una bacheca digitale completa e navigabile dove esplorare tutti i volantini attivi, ordinati per popolarità, data o vicinanza.
+* **Scoperta eventi:** feed visivo nelle vicinanze, mappa interattiva e filtri rapidi per categoria, data e distanza.
 
-• Acquista Biglietti: Integrazione diretta nei volantini per comprare ingressi o riservare posti in pochi clic, senza mai uscire dall'applicazione.
+* **Partecipazione e social:** conferma presenza, salvataggio interessi, condivisione eventi, sistema di *follow* e visibilità degli amici che partecipano.
 
-• Chatta con gli Organizzatori: Un canale di messaggistica istantanea per richiedere informazioni in tempo reale, prenotare tavoli o fare domande sullo specifico evento.
+* **Biglietteria flessibile:** eventi gratuiti, su approvazione, con link esterno o con acquisto diretto in-app e generazione automatica del **QR code**.
 
-• Visualizza Profili: Pagine dedicate a locali, promoter o artisti per consultare lo storico dei loro eventi passati, vedere le recensioni e scoprire la programmazione futura.
+* **Doppia chat integrata:** chat di gruppo per i partecipanti confermati e chat privata diretta con l'organizzatore.
 
-E altro ancora
+* **Controllo editoriale e ricordi:** la pagina ufficiale dell'evento è gestita solo dall'organizzatore (niente storie collaborative sull'evento), mentre gli utenti possono pubblicare ricordi sul proprio profilo taggando l'evento.
+
+* **Notifiche:** avvisi automatici per aggiornamenti, conferme e modifiche agli eventi.
+
+## Modelli e documentazione inclusi
+
+Nel repository/progetto sono presenti i principali artefatti di analisi e progettazione (in LaTeX/TikZ):
+
+* **Diagramma UML dei Casi d'Uso**
+
+* **Diagramma UML delle Classi**
+
+* **Diagramma ER** (con cardinalità `(min, max)`)
+
+* **Analisi SWOT** (strategia di lancio locale e graduale nella fase di *Introduzione*)
